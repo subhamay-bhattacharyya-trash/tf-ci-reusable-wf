@@ -20,7 +20,7 @@ on:
 permissions:
   id-token: write
   # contents: read
-#   actions: read
+  # actions: read
 
 
 jobs:
@@ -158,7 +158,7 @@ jobs:
         uses: subhamay-bhattacharyya-gha/tf-lint-action@feature/SB-0001-initial-release
         with:
           template-dir: 'tf'           # Optional, default is '.'
-          fail-on-warnings: 'true'      # Optional, default is 'false'
+          fail-on-warnings: 'true'     # Optional, default is 'false'
 
   tf-validate:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
