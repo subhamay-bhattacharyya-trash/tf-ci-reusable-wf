@@ -203,12 +203,12 @@ jobs:
     environment: ${{ inputs.environment }}
     needs: [execution-path, detect-services, detect-changes]
     steps:
-      - name: Checkout Code
-        uses: subhamay-bhattacharyya-gha/cfn-validate-scan-action@main
+      - name: Checkov Scan
+        uses: subhamay-bhattacharyya-gha/checkov-scan-action@feature/SB-0001-initial-release
         with:
           aws-role-arn: ${{ secrets.aws-role-arn }}
           aws-region: ${{ vars.AWS_REGION }}
-          template-dir: ${{ inputs.terraform-dir }}
+          iac-dir: ${{ inputs.terraform-dir }}
           iac-framework: terraform
           soft-fail: true
           github-token: ${{ secrets.GITHUB_TOKEN }}
