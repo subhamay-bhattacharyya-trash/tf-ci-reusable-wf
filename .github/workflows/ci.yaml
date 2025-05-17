@@ -9,9 +9,14 @@ on:
   workflow_call:
     inputs:
       environment:
-        description: "Environment to deploy to (e.g., dev, prod)."
+        description: "Environment to deploy to (e.g., ci, devl, test, prod)."
         required: true
         type: string
+      terraform-dir:
+        description: "Directory containing Terraform configuration files."
+        required: true
+        type: string
+        default: "tf"
     secrets:
       aws-role-arn:
         description: "AWS role ARN for assuming a role."
@@ -157,8 +162,8 @@ jobs:
       - name: Terraform Lint
         uses: subhamay-bhattacharyya-gha/tf-lint-action@feature/SB-0001-initial-release
         with:
-          template-dir: 'tf'           # Optional, default is '.'
-          fail-on-warnings: 'true'     # Optional, default is 'false'
+          terraform-dir: ${{ inputs.terraform-dir }}          # Optional, default is '.'
+          fail-on-warnings: 'true'                            # Optional, default is 'false'
 
   tf-validate:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
@@ -180,7 +185,7 @@ jobs:
         id: validate
         uses: subhamay-bhattacharyya-gha/tf-validate-action@feature/SB-0001-initial-release
         with:
-          template-dir: tf
+          terraform-dir: ${{ inputs.terraform-dir }}          # Optional, default is '.'
           region: ${{ vars.AWS_REGION }}
 
       - name: Display Status
@@ -203,7 +208,7 @@ jobs:
         with:
           aws-role-arn: ${{ secrets.aws-role-arn }}
           aws-region: ${{ vars.AWS_REGION }}
-          template-dir: tf
+          template-dir: ${{ inputs.terraform-dir }}
           iac-framework: terraform
           soft-fail: true
           github-token: ${{ secrets.GITHUB_TOKEN }}
