@@ -150,7 +150,7 @@ jobs:
         run: echo "execution-path={}" >> $GITHUB_OUTPUT
 
   terraform-format:
-    name: 🔎 Terraform Format Check
+    name: 🔎 Terraform Fmt Check
     runs-on: ubuntu-latest
     needs: [execution-path, detect-services, detect-changes]
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
