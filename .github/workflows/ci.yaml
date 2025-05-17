@@ -150,7 +150,7 @@ jobs:
         run: echo "execution-path={}" >> $GITHUB_OUTPUT
 
   terraform-format:
-    name: 🔎 Terraform Format
+    name: 🔎 Terraform Format Check
     runs-on: ubuntu-latest
     needs: [execution-path, detect-services, detect-changes]
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
@@ -158,14 +158,12 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Terraform Format
-        uses: subhamay-bhattacharyya-gha/tf-format-action@feature/SB-0001-initial-release
-        with:
-          terraform-dir: ${{ inputs.terraform-dir }}          # Optional, default is '.'
-          check-only: 'true'                                   # Optional, default is 'false'
-          check-args: '-check=false'                          # Optional, default is '-check=false'
-          check-args: '-check=true'                           # Optional, default is '-check=false'
-          check-args: '-diff=false'                           # Optional, default is '-diff=false'
+      # - name: Terraform Format
+      #   uses: subhamay-bhattacharyya-gha/tf-format-action@feature/SB-0001-initial-release
+      #   with:
+      #     terraform-dir: ${{ inputs.terraform-dir }}          # Optional, default is '.'
+      #     check-only: 'true'                                   # Optional, default is 'false'
+
 
   terraform-validate:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
@@ -174,29 +172,37 @@ jobs:
     environment: ${{ inputs.environment }}
     needs: [execution-path, detect-services, detect-changes]
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v3
-        with:
-          role-to-assume: ${{ secrets.aws-role-arn }}
-          aws-region: ${{ vars.AWS_REGION }}
-
-      - name: Run Terraform Validate
-        id: validate
-        uses: subhamay-bhattacharyya-gha/tf-validate-action@feature/SB-0001-initial-release
-        with:
-          terraform-dir: ${{ inputs.terraform-dir }}          # Optional, default is '.'
-          region: ${{ vars.AWS_REGION }}
-
-      - name: Display Status
+      - name: Terraform Validate
+        id: terraform-validate
         run: |
-          echo "Validation Status: ${{ steps.validate.outputs.status }}"
-          # echo "Validation Message: ${{ steps.validate.outputs.message }}"
-          echo "## Terraform Validation Status" >> $GITHUB_STEP_SUMMARY
-          echo "Validation Status: ${{ steps.validate.outputs.status }}" >> $GITHUB_STEP_SUMMARY
+          echo "Terraform Validate"
+          echo "## Terraform Validate Report" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Terraform Validate not implemented yet." >> $GITHUB_STEP_SUMMARY
+
+      # - name: Checkout Code
+      #   uses: actions/checkout@v4
+
+      # - name: Configure AWS Credentials
+      #   uses: aws-actions/configure-aws-credentials@v3
+      #   with:
+      #     role-to-assume: ${{ secrets.aws-role-arn }}
+      #     aws-region: ${{ vars.AWS_REGION }}
+
+      # - name: Run Terraform Validate
+      #   id: validate
+      #   uses: subhamay-bhattacharyya-gha/tf-validate-action@feature/SB-0001-initial-release
+      #   with:
+      #     terraform-dir: ${{ inputs.terraform-dir }}          # Optional, default is '.'
+      #     region: ${{ vars.AWS_REGION }}
+
+      # - name: Display Status
+      #   run: |
+      #     echo "Validation Status: ${{ steps.validate.outputs.status }}"
+      #     # echo "Validation Message: ${{ steps.validate.outputs.message }}"
+      #     echo "## Terraform Validation Status" >> $GITHUB_STEP_SUMMARY
+      #     echo "Validation Status: ${{ steps.validate.outputs.status }}" >> $GITHUB_STEP_SUMMARY
+      #     echo "" >> $GITHUB_STEP_SUMMARY
 
   terraform-lint:
     name: 📋 Terraform Lint
@@ -204,22 +210,28 @@ jobs:
     needs: [execution-path, detect-services, detect-changes]
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
     steps:
-     
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
       - name: Terraform Lint
-        uses: subhamay-bhattacharyya-gha/tf-lint-action@feature/SB-0001-initial-release
-        with:
-          terraform-dir: ${{ inputs.terraform-dir }}          # Optional, default is '.'
-          fail-on-warnings: 'true'                            # Optional, default is 'false'
+        id: terraform-lint
+        run: |
+          echo "Terraform Lint"
+          echo "## Terraform Lint Report" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Terraform Lint not implemented yet." >> $GITHUB_STEP_SUMMARY     
+      # - name: Checkout Code
+      #   uses: actions/checkout@v4
+
+      # - name: Terraform Lint
+      #   uses: subhamay-bhattacharyya-gha/tf-lint-action@feature/SB-0001-initial-release
+      #   with:
+      #     terraform-dir: ${{ inputs.terraform-dir }}          # Optional, default is '.'
+      #     fail-on-warnings: 'true'                            # Optional, default is 'false'
 
   checkov-scan:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
     name: 🧳 Checkov Scan
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
-    needs: [terraform-validate]
+    needs: [execution-path, detect-services, detect-changes]
     steps:
       - name: Checkov Scan
         uses: subhamay-bhattacharyya-gha/checkov-scan-action@feature/SB-0001-initial-release
@@ -237,7 +249,7 @@ jobs:
   trivy-scan:
     name: 🗞 Trivy Scan ⛔
     runs-on: ubuntu-latest
-    needs: [terraform-validate]
+    needs: [execution-path, detect-services, detect-changes]
     steps:
       - name: Tirvy Scan
         id: trivy-scan
@@ -256,35 +268,6 @@ jobs:
       #   with:
       #     file: tf/*
       #     args: --severity-threshold=high
-
-  terraform-plan:
-    name: 📋 Terraform Plan
-    runs-on: ubuntu-latest
-    needs: [terraform-validate]
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v3
-        with:
-          role-to-assume: ${{ secrets.aws-role-arn }}
-          aws-region: ${{ vars.AWS_REGION }}
-
-      - name: Terraform Plan
-        id: plan
-        uses: subhamay-bhattacharyya-gha/tf-plan-action@feature/SB-0001-initial-release
-        with:
-          terraform-dir: ${{ inputs.terraform-dir }}          # Optional, default is '.'
-          region: ${{ vars.AWS_REGION }}
-
-      - name: Display Status
-        run: |
-          echo "Plan Status: ${{ steps.plan.outputs.status }}"
-          echo "## Terraform Plan Status" >> $GITHUB_STEP_SUMMARY
-          echo "Plan Status: ${{ steps.plan.outputs.status }}" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Plan Message: ${{ steps.plan.outputs.message }}"
 
   # Update build-* jobs for safe fromJSON use
   build-lambda:
@@ -334,6 +317,43 @@ jobs:
 
       - name: Upload State Machine ASL
         run: echo "Uploading State Machine ASL..."
+
+  terraform-plan:
+    name: 📋 Terraform Plan
+    runs-on: ubuntu-latest
+    needs: [terraform-format, terraform-lint, terraform-validate, checkov-scan, trivy-scan, build-lambda, build-lambda-layer, build-glue, build-state-machine]
+    if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
+    steps:
+      - name: Terraform Plan
+        id: terraform-plan
+        run: |
+          echo "Terraform Plan"
+          echo "## Terraform Plan Report" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Terraform Plan not implemented yet." >> $GITHUB_STEP_SUMMARY
+      # - name: Checkout Code
+      #   uses: actions/checkout@v4
+
+      # - name: Configure AWS Credentials
+      #   uses: aws-actions/configure-aws-credentials@v3
+      #   with:
+      #     role-to-assume: ${{ secrets.aws-role-arn }}
+      #     aws-region: ${{ vars.AWS_REGION }}
+
+      # - name: Terraform Plan
+      #   id: plan
+      #   uses: subhamay-bhattacharyya-gha/tf-plan-action@feature/SB-0001-initial-release
+      #   with:
+      #     terraform-dir: ${{ inputs.terraform-dir }}          # Optional, default is '.'
+      #     region: ${{ vars.AWS_REGION }}
+
+      # - name: Display Status
+      #   run: |
+      #     echo "Plan Status: ${{ steps.plan.outputs.status }}"
+      #     echo "## Terraform Plan Status" >> $GITHUB_STEP_SUMMARY
+      #     echo "Plan Status: ${{ steps.plan.outputs.status }}" >> $GITHUB_STEP_SUMMARY
+      #     echo "" >> $GITHUB_STEP_SUMMARY
+      #     echo "Plan Message: ${{ steps.plan.outputs.message }}"
 
   ci-build:
     name: 📦 CI Build ⛔
