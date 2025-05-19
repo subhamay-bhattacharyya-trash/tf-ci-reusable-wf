@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   check-environments:
-    name: 🔎 Check Environments
+    name: 🔎 Check Environments 🔴
     runs-on: ubuntu-latest
     steps:
       - name: Check Available Environments
@@ -43,7 +43,7 @@ jobs:
     name: 🔎 Check Branch Issue
     runs-on: ubuntu-latest
     steps:
-      - name: Verify branch issue 🟢
+      - name: Verify branch issue 🔴
         id: branch-issue
         uses: subhamay-bhattacharyya-gha/branch-issue-action@main
 
@@ -56,7 +56,7 @@ jobs:
           echo "Branch Issue: ${{ steps.branch-issue.outputs.issue-exists }}"
 
   detect-changes:
-    name: 🔎 Detect Changes 🟢
+    name: 🔎 Detect Changes 🔴
     runs-on: ubuntu-latest
     outputs:
       files-changed: ${{ steps.repo-changes.outputs.files-changed }}
@@ -69,7 +69,7 @@ jobs:
         uses: subhamay-bhattacharyya-gha/list-updated-files-action@main
 
   detect-services:
-    name: 🔎 Detect Services 🟢
+    name: 🔎 Detect Services 🔴
     runs-on: ubuntu-latest
     outputs:
       services-used: ${{ steps.scan.outputs.services-used }}
@@ -108,7 +108,7 @@ jobs:
           " >> $GITHUB_STEP_SUMMARY
 
   execution-path:
-    name: 🔎 Det. Exec Path 🟢
+    name: 🔎 Det. Exec Path 🔴
     runs-on: ubuntu-latest
     needs: [check-environments, check-branch-issue, detect-services, detect-changes]
     outputs:
@@ -150,7 +150,7 @@ jobs:
         run: echo "execution-path={}" >> $GITHUB_OUTPUT
 
   terraform-format:
-    name: 🔎 Terraform Fmt Check
+    name: 🔎 Terraform Fmt Check 🔴
     runs-on: ubuntu-latest
     needs: [execution-path, detect-services, detect-changes]
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
@@ -167,7 +167,7 @@ jobs:
 
   terraform-validate:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
-    name: ✔️ Terraform Validate
+    name: ✔️ Terraform Validate 🔴
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
     needs: [execution-path, detect-services, detect-changes]
@@ -205,7 +205,7 @@ jobs:
       #     echo "" >> $GITHUB_STEP_SUMMARY
 
   terraform-lint:
-    name: 📋 Terraform Lint
+    name: 📋 Terraform Lint 🔴
     runs-on: ubuntu-latest
     needs: [execution-path, detect-services, detect-changes]
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
@@ -228,13 +228,14 @@ jobs:
 
   checkov-scan:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
-    name: 🧳 Checkov Scan
+    name: 🧳 Checkov Scan 🔴
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
     needs: [execution-path, detect-services, detect-changes]
     steps:
       - name: Checkov Scan
-        uses: subhamay-bhattacharyya-gha/checkov-scan-action@feature/SB-0001-initial-release
+        uses: subhamay-bhattacharyya-gha/checkov-scan-action@main
+        id: checkov-scan
         with:
           aws-role-arn: ${{ secrets.aws-role-arn }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -247,7 +248,7 @@ jobs:
         uses: subhamay-bhattacharyya-gha/checkov-report-action@main
 
   trivy-scan:
-    name: 🗞 Trivy Scan ⛔
+    name: 🗞 Trivy Scan ⛔ 🔴
     runs-on: ubuntu-latest
     needs: [execution-path, detect-services, detect-changes]
     steps:
@@ -271,7 +272,7 @@ jobs:
 
   # Update build-* jobs for safe fromJSON use
   build-lambda:
-    name: 🛠️ Lambda Package ⛔
+    name: 🛠️ Lambda Package ⛔ 🔴
     if: ${{ toJSON(needs.execution-path.outputs.execution-path).lambda == true }}
     runs-on: ubuntu-latest
     needs: [execution-path, detect-services, detect-changes]
@@ -280,7 +281,7 @@ jobs:
         run: echo "Uploading Lambda package..."
 
   build-lambda-layer:
-    name: 🛠️ Lambda Layer ⛔
+    name: 🛠️ Lambda Layer ⛔ 🔴
     if: ${{ toJSON(needs.execution-path.outputs.execution-path)['lambda-layer'] == true }}
     runs-on: ubuntu-latest
     needs: [execution-path, detect-services, detect-changes]
@@ -293,7 +294,7 @@ jobs:
         run: echo "Build and Upload Lambda layer...."
 
   build-glue:
-    name: 🛠️ Glue Script 🟡
+    name: 🛠️ Glue Script ⛔ 🔴
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).glue == true }}
     runs-on: ubuntu-latest
     needs: [execution-path, detect-services, detect-changes]
@@ -306,7 +307,7 @@ jobs:
         run: echo "Uploading Glue script..."
 
   build-state-machine:
-    name: 🛠️ State Machine 🟡
+    name: 🛠️ State Machine ⛔ 🔴
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path)['state-machine'] == true }}
     runs-on: ubuntu-latest
     needs: [execution-path, detect-services, detect-changes]
@@ -319,7 +320,7 @@ jobs:
         run: echo "Uploading State Machine ASL..."
 
   terraform-plan:
-    name: 📋 Terraform Plan
+    name: 📋 Terraform Plan 🔴
     runs-on: ubuntu-latest
     needs: 
     - terraform-format
@@ -361,7 +362,7 @@ jobs:
       #     echo "Plan Message: ${{ steps.plan.outputs.message }}"
 
   ci-build:
-    name: 📦 CI Build ⛔
+    name: 📦 CI Build ⛔ 🔴
     runs-on: ubuntu-latest
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
     needs: [terraform-plan]
@@ -370,7 +371,7 @@ jobs:
         run: echo "CI build completed regardless of individual builds."
 
   infra-cost:
-    name: 💰 Infra Cost ⛔
+    name: 💰 Infra Cost ⛔ 🔴
     runs-on: ubuntu-latest
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
     needs: ci-build
@@ -384,7 +385,7 @@ jobs:
           echo "Infra Cost not implemented yet." >> $GITHUB_STEP_SUMMARY
 
   create-release:
-    name: 🚀 Create Release ⛔
+    name: 🚀 Create Release ⛔ 🔴
     runs-on: ubuntu-latest
     if: always()
     needs: 
