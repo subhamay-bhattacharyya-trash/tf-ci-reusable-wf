@@ -43,7 +43,7 @@ jobs:
     name: 🔎 Check Branch Issue
     runs-on: ubuntu-latest
     steps:
-      - name: Verify branch issue
+      - name: Verify branch issue 🟢
         id: branch-issue
         uses: subhamay-bhattacharyya-gha/branch-issue-action@main
 
@@ -56,7 +56,7 @@ jobs:
           echo "Branch Issue: ${{ steps.branch-issue.outputs.issue-exists }}"
 
   detect-changes:
-    name: 🔎 Detect Changes
+    name: 🔎 Detect Changes 🟢
     runs-on: ubuntu-latest
     outputs:
       files-changed: ${{ steps.repo-changes.outputs.files-changed }}
@@ -69,7 +69,7 @@ jobs:
         uses: subhamay-bhattacharyya-gha/list-updated-files-action@main
 
   detect-services:
-    name: 🔎 Detect Services
+    name: 🔎 Detect Services 🟢
     runs-on: ubuntu-latest
     outputs:
       services-used: ${{ steps.scan.outputs.services-used }}
@@ -108,7 +108,7 @@ jobs:
           " >> $GITHUB_STEP_SUMMARY
 
   execution-path:
-    name: 🔎 Det. Exec Path
+    name: 🔎 Det. Exec Path 🟢
     runs-on: ubuntu-latest
     needs: [check-environments, check-branch-issue, detect-services, detect-changes]
     outputs:
