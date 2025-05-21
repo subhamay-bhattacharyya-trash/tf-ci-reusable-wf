@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   check-environments:
-    name: 🔎 Check Env 6️⃣✅
+    name: 🔎 6️⃣ Check Env
     runs-on: ubuntu-latest
     steps:
       - name: Check Available Environments
@@ -40,7 +40,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
   check-branch-issue:
-    name: 🔎 Check Branch 7️⃣✅
+    name: 🔎 7️⃣ Check Branch
     runs-on: ubuntu-latest
     steps:
       - name: Verify branch issue
@@ -56,7 +56,7 @@ jobs:
           echo "Branch Issue: ${{ steps.branch-issue.outputs.issue-exists }}"
 
   detect-changes:
-    name: 🔎 Detect Change 8️⃣✅
+    name: 🔎 8️⃣ Detect Change
     runs-on: ubuntu-latest
     outputs:
       files-changed: ${{ steps.repo-changes.outputs.files-changed }}
@@ -69,7 +69,7 @@ jobs:
         uses: subhamay-bhattacharyya-gha/list-updated-files-action@main
 
   detect-services:
-    name: 🔎 Detect Services 9️⃣✅
+    name: 🔎 9️⃣ Detect Services
     runs-on: ubuntu-latest
     outputs:
       services-used: ${{ steps.scan.outputs.services-used }}
