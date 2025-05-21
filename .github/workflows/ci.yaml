@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   check-environments:
-    name: 🔎 Check Env 6️⃣ 🔴
+    name: 🔎 Check Env 6️⃣ ✅
     runs-on: ubuntu-latest
     steps:
       - name: Check Available Environments
@@ -40,7 +40,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
   check-branch-issue:
-    name: 🔎 Check Branch Issue 🔴
+    name: 🔎 Check Branch 7️⃣ ✅
     runs-on: ubuntu-latest
     steps:
       - name: Verify branch issue
