@@ -69,7 +69,7 @@ jobs:
         uses: subhamay-bhattacharyya-gha/list-updated-files-action@main
 
   detect-services:
-    name: 🔎 Detect Services 🔴
+    name: 🔎 Detect Services 9️⃣✅
     runs-on: ubuntu-latest
     outputs:
       services-used: ${{ steps.scan.outputs.services-used }}
