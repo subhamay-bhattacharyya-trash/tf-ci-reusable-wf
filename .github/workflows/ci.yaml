@@ -156,13 +156,6 @@ jobs:
     environment: ${{ inputs.environment }}
     needs: [execution-path, detect-services, detect-changes]
     steps:
-      - name: Terraform Validate
-        id: terraform-validate
-        run: |
-          echo "Terraform Validate"
-          echo "## Terraform Validate Report" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Terraform Validate not implemented yet." >> $GITHUB_STEP_SUMMARY
 
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -180,13 +173,13 @@ jobs:
           terraform-dir: ${{ inputs.terraform-dir }}          # Optional, default is '.'
           region: ${{ vars.AWS_REGION }}
 
-      - name: Display Status
-        run: |
-          echo "Validation Status: ${{ steps.validate.outputs.status }}"
-          # echo "Validation Message: ${{ steps.validate.outputs.message }}"
-          echo "## Terraform Validation Status" >> $GITHUB_STEP_SUMMARY
-          echo "Validation Status: ${{ steps.validate.outputs.status }}" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
+      # - name: Display Status
+      #   run: |
+      #     echo "Validation Status: ${{ steps.validate.outputs.status }}"
+      #     # echo "Validation Message: ${{ steps.validate.outputs.message }}"
+      #     echo "## Terraform Validation Status" >> $GITHUB_STEP_SUMMARY
+      #     echo "Validation Status: ${{ steps.validate.outputs.status }}" >> $GITHUB_STEP_SUMMARY
+      #     echo "" >> $GITHUB_STEP_SUMMARY
 
   terraform-lint:
     name: 📋 ⛔ Terraform Lint
