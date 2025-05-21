@@ -134,7 +134,7 @@ jobs:
 
       - name: Set Execution Path
         id: set-path
-        uses: subhamay-bhattacharyya-gha/exec-path-action@feature/SB-0001-initial-release
+        uses: subhamay-bhattacharyya-gha/exec-path-action@main
         with:
           files-modified: repo-changes.json
           services-used: services-used.json
