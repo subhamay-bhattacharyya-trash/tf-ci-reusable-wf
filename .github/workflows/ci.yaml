@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   check-environments:
-    name: 🔎 6️⃣ Check Env
+    name: 🔎 3️⃣ Check Env
     runs-on: ubuntu-latest
     steps:
       - name: Check Available Environments
@@ -40,7 +40,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
   check-branch-issue:
-    name: 🔎 7️⃣ Check Branch
+    name: 🔎 4️⃣ Check Branch
     runs-on: ubuntu-latest
     steps:
       - name: Verify branch issue
@@ -56,7 +56,7 @@ jobs:
           echo "Branch Issue: ${{ steps.branch-issue.outputs.issue-exists }}"
 
   detect-changes:
-    name: 🔎 8️⃣ Detect Change
+    name: 🔎 1️⃣ Detect Change
     runs-on: ubuntu-latest
     outputs:
       files-changed: ${{ steps.repo-changes.outputs.files-changed }}
@@ -69,7 +69,7 @@ jobs:
         uses: subhamay-bhattacharyya-gha/list-updated-files-action@main
 
   detect-services:
-    name: 🔎 9️⃣ Detect Services
+    name: 🔎 2️⃣ Detect Services
     runs-on: ubuntu-latest
     outputs:
       services-used: ${{ steps.scan.outputs.services-used }}
@@ -108,7 +108,7 @@ jobs:
           " >> $GITHUB_STEP_SUMMARY
 
   execution-path:
-    name: 🔎 🔟 Det. Exec Path
+    name: 🔎 5️⃣ Det. Exec Path
     runs-on: ubuntu-latest
     needs: [check-environments, check-branch-issue, detect-services, detect-changes]
     outputs:
@@ -151,7 +151,7 @@ jobs:
 
   terraform-validate:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
-    name: ✔️ 4️⃣ Terraform Validate
+    name: ✔️ 6️⃣ Terraform Validate
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
     needs: [execution-path, detect-services, detect-changes]
@@ -173,16 +173,8 @@ jobs:
           terraform-dir: ${{ inputs.terraform-dir }}          # Optional, default is '.'
           region: ${{ vars.AWS_REGION }}
 
-      # - name: Display Status
-      #   run: |
-      #     echo "Validation Status: ${{ steps.validate.outputs.status }}"
-      #     # echo "Validation Message: ${{ steps.validate.outputs.message }}"
-      #     echo "## Terraform Validation Status" >> $GITHUB_STEP_SUMMARY
-      #     echo "Validation Status: ${{ steps.validate.outputs.status }}" >> $GITHUB_STEP_SUMMARY
-      #     echo "" >> $GITHUB_STEP_SUMMARY
-
   terraform-lint:
-    name: 📋 ⛔ Terraform Lint
+    name: 📋 7️⃣⛔ Terraform Lint
     runs-on: ubuntu-latest
     needs: [execution-path, detect-services, detect-changes]
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
@@ -205,7 +197,7 @@ jobs:
 
   checkov-scan:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
-    name: 🧳 3️⃣ Checkov Scan
+    name: 🧳 8️⃣ Checkov Scan
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
     needs: [execution-path, detect-services, detect-changes]
@@ -224,32 +216,8 @@ jobs:
       - name: 📋 Summarize and Print Checkov Scan Report with Snippets
         uses: subhamay-bhattacharyya-gha/checkov-report-action@main
 
-  trivy-scan:
-    name: 🗞 ⛔ Trivy Scan
-    runs-on: ubuntu-latest
-    needs: [execution-path, detect-services, detect-changes]
-    steps:
-      - name: Tirvy Scan
-        id: trivy-scan
-        run: |
-          echo "Trivy Scan"
-          echo "## Trivy Scan Report" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Trivy Scan not implemented yet." >> $GITHUB_STEP_SUMMARY
-      # - name: Checkout Code
-      #   uses: actions/checkout@v4
-    
-      # - name: Run Snyk IaC Scan for Terraform
-      #   uses: snyk/actions/iac@master
-      #   env:
-      #     SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-      #   with:
-      #     file: tf/*
-      #     args: --severity-threshold=high
-
-  # Update build-* jobs for safe fromJSON use
   build-lambda:
-    name: 🛠️ ⛔ Lambda Package
+    name: 🛠️ 9️⃣⛔ Lambda Package
     if: ${{ toJSON(needs.execution-path.outputs.execution-path).lambda == true }}
     runs-on: ubuntu-latest
     needs: [execution-path, detect-services, detect-changes]
@@ -258,7 +226,7 @@ jobs:
         run: echo "Uploading Lambda package..."
 
   build-lambda-layer:
-    name: 🛠️ ⛔ Lambda Layer
+    name: 🛠️ 🔟⛔ Lambda Layer
     if: ${{ toJSON(needs.execution-path.outputs.execution-path)['lambda-layer'] == true }}
     runs-on: ubuntu-latest
     needs: [execution-path, detect-services, detect-changes]
@@ -271,7 +239,7 @@ jobs:
         run: echo "Build and Upload Lambda layer...."
 
   build-glue:
-    name: 🛠️ ⛔ Glue Script
+    name: 🛠️ 1️⃣1️⃣ ⛔ Glue Script
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).glue == true }}
     runs-on: ubuntu-latest
     needs: [execution-path, detect-services, detect-changes]
@@ -284,7 +252,7 @@ jobs:
         run: echo "Uploading Glue script..."
 
   build-state-machine:
-    name: 🛠️ ⛔ State Machine
+    name: 🛠️ 1️⃣2️⃣ ⛔ State Machine
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path)['state-machine'] == true }}
     runs-on: ubuntu-latest
     needs: [execution-path, detect-services, detect-changes]
@@ -297,7 +265,7 @@ jobs:
         run: echo "Uploading State Machine ASL..."
 
   terraform-plan:
-    name: 📋 ⛔ Terraform Plan
+    name: 📋 1️⃣3️⃣⛔ Terraform Plan
     runs-on: ubuntu-latest
     needs: 
     - terraform-lint
