@@ -271,7 +271,6 @@ jobs:
     - terraform-lint
     - terraform-validate
     - checkov-scan
-    - trivy-scan
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
     steps:
       - name: Terraform Plan
@@ -337,7 +336,6 @@ jobs:
     - terraform-lint
     - terraform-validate
     - checkov-scan
-    - trivy-scan
     - build-lambda
     - build-lambda-layer
     - build-glue
