@@ -261,6 +261,7 @@ jobs:
   terraform-plan:
     name: 📋 Terraform Plan
     runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
     needs: 
     - terraform-lint
     - terraform-validate
