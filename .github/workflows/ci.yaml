@@ -268,21 +268,22 @@ jobs:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
     steps:
 
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      # - name: Configure AWS Credentials
-      #   uses: aws-actions/configure-aws-credentials@v3
-      #   with:
-      #     role-to-assume: ${{ secrets.aws-role-arn }}
-      #     aws-region: ${{ vars.AWS_REGION }}
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          role-to-assume: ${{ secrets.aws-role-arn }}
+          aws-region: ${{ vars.AWS_REGION }}
 
       - name: Terraform Plan
         id: plan
         uses: subhamay-bhattacharyya-gha/tf-plan-action@feature/GHA-0001-initial-release
         with:
-          terraform-dir: ${{ inputs.terraform-dir }}          # Optional, default is '.'
-          region: ${{ vars.AWS_REGION }}
+          terraform-dir: ${{ inputs.terraform-dir }} 
+          tf-vars-file: ${{ inputs.tf-vars-file }}
+          s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
+          s3-region: ${{ vars.AWS_REGION }}
+          dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
+          ci-pipeline: "true"
 
       - name: Display Status
         run: |
