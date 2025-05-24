@@ -17,6 +17,11 @@ on:
         required: true
         type: string
         default: "tf"
+      ci-pipeline:
+        description: "Indicates if this is a CI pipeline run."
+        required: false
+        type: boolean
+        default: true
     secrets:
       aws-role-arn:
         description: "AWS role ARN for assuming a role."
@@ -259,16 +264,12 @@ jobs:
         run: echo "Uploading State Machine ASL..."
 
   terraform-plan:
+    if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
     name: 📋 Terraform Plan
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
-    needs: 
-    - terraform-lint
-    - terraform-validate
-    - checkov-scan
-    if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
+    needs: [ terraform-lint, terraform-validate, checkov-scan ]
     steps:
-
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v3
         with:
@@ -284,7 +285,7 @@ jobs:
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
           s3-region: ${{ vars.AWS_REGION }}
           dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
-          ci-pipeline: "true"
+          ci-pipeline: ${{ inputs.ci-pipeline }}
 
       - name: Display Status
         run: |
