@@ -17,6 +17,11 @@ on:
         required: true
         type: string
         default: "tf"
+      tf-vars-file:
+        description: "Terraform variables file to use."
+        required: false
+        type: string
+        default: "terraform.tfvars"
       ci-pipeline:
         description: "Indicates if this is a CI pipeline run."
         required: false
