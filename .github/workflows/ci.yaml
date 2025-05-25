@@ -283,7 +283,7 @@ jobs:
 
       - name: Terraform Plan
         id: plan
-        uses: subhamay-bhattacharyya-gha/tf-plan-action@feature/GHA-0001-initial-release
+        uses: subhamay-bhattacharyya-gha/tf-plan-action@main
         with:
           terraform-dir: ${{ inputs.terraform-dir }} 
           tf-vars-file: ${{ inputs.tf-vars-file }}
@@ -292,36 +292,32 @@ jobs:
           dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
           ci-pipeline: ${{ inputs.ci-pipeline }}
 
-      - name: Display Status
-        run: |
-          echo "Plan Status: ${{ steps.plan.outputs.status }}"
-          echo "## Terraform Plan Status" >> $GITHUB_STEP_SUMMARY
-          echo "Plan Status: ${{ steps.plan.outputs.status }}" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Plan Message: ${{ steps.plan.outputs.message }}"
+  infra-cost:
+    name: 💰 Infra Cost
+    runs-on: ubuntu-latest
+    if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
+    needs: [tf-plan]
+    steps:
+      - name: Infra Cost
+        id: infra-cost
+        uses: subhamay-bhattacharyya-gha/infracost-action@feature/GHA-0002-initial-release
+        with:
+          terraform-plan-file: tfplan.out
+        #   terraform-dir: ${{ inputs.terraform-dir }} 
+        #   tf-vars-file: ${{ inputs.tf-vars-file }}
+        #   s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
+        #   s3-region: ${{ vars.AWS_REGION }}
+        #   dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
+        #   ci-pipeline: ${{ inputs.ci-pipeline }}
 
   ci-build:
     name: 📦 ⛔ CI Build
     runs-on: ubuntu-latest
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
-    needs: [terraform-plan]
+    needs: [infra-cost]
     steps:
       - name: Finalize CI Build
         run: echo "CI build completed regardless of individual builds."
-
-  infra-cost:
-    name: 💰 ⛔ Infra Cost
-    runs-on: ubuntu-latest
-    if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
-    needs: ci-build
-    steps:
-      - name: Infra Cost
-        id: infra-cost
-        run: |
-          echo "Infra Cost"
-          echo "## Infra Cost Report" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Infra Cost not implemented yet." >> $GITHUB_STEP_SUMMARY
 
   create-release:
     name: 🚀 ⛔ Create Release
