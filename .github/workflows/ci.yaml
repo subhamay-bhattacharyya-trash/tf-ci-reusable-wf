@@ -318,35 +318,38 @@ jobs:
           s3-region: ${{ vars.AWS_REGION }}
           dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
           infracost-api-key: ${{ secrets.infracost-api-key }}
-        #   terraform-dir: ${{ inputs.terraform-dir }} 
-        #   tf-vars-file: ${{ inputs.tf-vars-file }}
-        #   s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
-        #   s3-region: ${{ vars.AWS_REGION }}
-        #   dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
-        #   ci-pipeline: ${{ inputs.ci-pipeline }}
 
-  ci-build:
-    name: 📦 ⛔ CI Build
+  terraform-apply:
+    name: 📦 Terraform Apply
     runs-on: ubuntu-latest
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
     needs: [infra-cost]
     steps:
-      - name: Finalize CI Build
-        run: echo "CI build completed regardless of individual builds."
+      - name: Terraform Apply
+        id: apply
+        run: echo "Run Terraform apply."
 
-  # create-release:
-  #   name: 🚀 ⛔ Create Release
-  #   runs-on: ubuntu-latest
-  #   if: always()
-  #   needs: 
-  #   - infra-cost
-  #   - terraform-lint
-  #   - terraform-validate
-  #   - checkov-scan
-  #   - build-lambda
-  #   - build-lambda-layer
-  #   - build-glue
-  #   - build-state-machine
-  #   steps:
-  #     - name: Create Release
-  #       run: echo "Create Release Button."
+  terraform-destroy:
+    name: 📦 ⛔ Terraform Destroy
+    runs-on: ubuntu-latest
+    if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
+    needs: [terraform-apply]
+    steps:
+      - name: Terraform Apply
+        id: apply
+        run: echo "Run Terraform apply."
+
+  create-pull-request:
+    name: 🚀 ⛔ Create Pull Request
+    runs-on: ubuntu-latest
+    if: always()
+    needs: 
+    - build-lambda
+    - build-lambda-layer
+    - build-glue
+    - build-state-machine
+    - terraform-destroy
+    steps:
+      - name: Create Pull Request
+        id: create-pr
+        run: echo "CI Build completed. Proceed to create a pull request." >> $GITHUB_STEP_SUMMARY
