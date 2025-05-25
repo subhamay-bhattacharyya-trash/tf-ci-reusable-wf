@@ -303,6 +303,7 @@ jobs:
         uses: subhamay-bhattacharyya-gha/infracost-action@feature/GHA-0002-initial-release
         with:
           terraform-plan-file: tfplan.out
+          terraform-dir: ${{ inputs.terraform-dir }}
           infracost-api-key: ${{ secrets.INFRACOST_API_KEY }}
         #   terraform-dir: ${{ inputs.terraform-dir }} 
         #   tf-vars-file: ${{ inputs.tf-vars-file }}
