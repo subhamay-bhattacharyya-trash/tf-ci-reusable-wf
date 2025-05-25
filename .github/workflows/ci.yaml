@@ -320,7 +320,7 @@ jobs:
           infracost-api-key: ${{ secrets.infracost-api-key }}
 
   terraform-apply:
-    name: 📦 Terraform Apply
+    name: 📦 🚧Terraform Apply
     runs-on: ubuntu-latest
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
     needs: [infra-cost]
@@ -348,6 +348,12 @@ jobs:
     - build-lambda-layer
     - build-glue
     - build-state-machine
+    - terraform-validate
+    - terraform-lint
+    - checkov-scan
+    - infra-cost
+    - terraform-plan
+    - terraform-apply
     - terraform-destroy
     steps:
       - name: Create Pull Request
