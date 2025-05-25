@@ -320,9 +320,10 @@ jobs:
           infracost-api-key: ${{ secrets.infracost-api-key }}
 
   terraform-apply:
+    if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
     name: 📦 🚧Terraform Apply
     runs-on: ubuntu-latest
-    if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
+    environment: ${{ inputs.environment }}
     needs: [infra-cost]
     steps:
       - name: Terraform Apply
@@ -335,9 +336,10 @@ jobs:
           dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
 
   terraform-destroy:
+    if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
     name: 📦 ⛔ Terraform Destroy
     runs-on: ubuntu-latest
-    if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
+    environment: ${{ inputs.environment }}
     needs: [terraform-apply]
     steps:
       - name: Terraform Apply
