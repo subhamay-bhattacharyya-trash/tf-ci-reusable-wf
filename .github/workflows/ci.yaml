@@ -31,6 +31,9 @@ on:
       aws-role-arn:
         description: "AWS role ARN for assuming a role."
         required: true
+      infracost-api-key:
+        description: "API key for Infracost."
+        required: true
 
 permissions:
   id-token: write
@@ -304,7 +307,7 @@ jobs:
         with:
           role-to-assume: ${{ secrets.aws-role-arn }}
           aws-region: ${{ vars.AWS_REGION }}
-          
+
       - name: Infra Cost
         id: infra-cost
         uses: subhamay-bhattacharyya-gha/infracost-action@feature/GHA-0002-initial-release
@@ -314,7 +317,7 @@ jobs:
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
           s3-region: ${{ vars.AWS_REGION }}
           dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
-          infracost-api-key: ${{ secrets.INFRACOST_API_KEY }}
+          infracost-api-key: ${{ secrets.infracost-api-key }}
         #   terraform-dir: ${{ inputs.terraform-dir }} 
         #   tf-vars-file: ${{ inputs.tf-vars-file }}
         #   s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
