@@ -293,9 +293,10 @@ jobs:
           ci-pipeline: ${{ inputs.ci-pipeline }}
 
   infra-cost:
+    if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
     name: 💰 Infra Cost
     runs-on: ubuntu-latest
-    if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
+    environment: ${{ inputs.environment }}
     needs: [terraform-plan]
     steps:
       - name: Infra Cost
