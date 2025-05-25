@@ -321,7 +321,7 @@ jobs:
 
   terraform-apply:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
-    name: 📦 🚧Terraform Apply
+    name: 🚧 Terraform Apply
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
     needs: [infra-cost]
