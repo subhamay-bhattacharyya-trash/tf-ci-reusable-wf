@@ -343,7 +343,7 @@ jobs:
 
   terraform-destroy:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
-    name: 📦 ⛔ Terraform Destroy
+    name: ⛔ ✂️ Terraform Destroy
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
     needs: [terraform-apply]
