@@ -304,6 +304,9 @@ jobs:
         with:
           terraform-plan-file: tfplan.out
           terraform-dir: ${{ inputs.terraform-dir }}
+          s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
+          s3-region: ${{ vars.AWS_REGION }}
+          dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
           infracost-api-key: ${{ secrets.INFRACOST_API_KEY }}
         #   terraform-dir: ${{ inputs.terraform-dir }} 
         #   tf-vars-file: ${{ inputs.tf-vars-file }}
