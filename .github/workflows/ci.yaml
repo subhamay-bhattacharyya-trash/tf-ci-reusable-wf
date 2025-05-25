@@ -326,8 +326,13 @@ jobs:
     needs: [infra-cost]
     steps:
       - name: Terraform Apply
-        id: apply
-        run: echo "Run Terraform apply."
+        uses: subhamay-bhattacharyya-gha/tf-apply-action@feature/GHA-0001-initial-release
+        with:
+          terraform-plan-file: tfplan.out
+          terraform-dir: ${{ inputs.terraform-dir }}
+          s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
+          s3-region: ${{ vars.AWS_REGION }}
+          dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
 
   terraform-destroy:
     name: 📦 ⛔ Terraform Destroy
