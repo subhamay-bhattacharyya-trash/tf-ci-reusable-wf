@@ -296,7 +296,7 @@ jobs:
     name: 💰 Infra Cost
     runs-on: ubuntu-latest
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
-    needs: [tf-plan]
+    needs: [terraform-plan]
     steps:
       - name: Infra Cost
         id: infra-cost
