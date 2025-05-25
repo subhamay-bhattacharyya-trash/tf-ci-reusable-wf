@@ -319,19 +319,19 @@ jobs:
       - name: Finalize CI Build
         run: echo "CI build completed regardless of individual builds."
 
-  create-release:
-    name: 🚀 ⛔ Create Release
-    runs-on: ubuntu-latest
-    if: always()
-    needs: 
-    - infra-cost
-    - terraform-lint
-    - terraform-validate
-    - checkov-scan
-    - build-lambda
-    - build-lambda-layer
-    - build-glue
-    - build-state-machine
-    steps:
-      - name: Create Release
-        run: echo "Create Release Button."
+  # create-release:
+  #   name: 🚀 ⛔ Create Release
+  #   runs-on: ubuntu-latest
+  #   if: always()
+  #   needs: 
+  #   - infra-cost
+  #   - terraform-lint
+  #   - terraform-validate
+  #   - checkov-scan
+  #   - build-lambda
+  #   - build-lambda-layer
+  #   - build-glue
+  #   - build-state-machine
+  #   steps:
+  #     - name: Create Release
+  #       run: echo "Create Release Button."
