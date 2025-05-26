@@ -310,7 +310,7 @@ jobs:
 
       - name: Infra Cost
         id: infra-cost
-        uses: subhamay-bhattacharyya-gha/infracost-action@feature/GHA-0002-initial-release
+        uses: subhamay-bhattacharyya-gha/infracost-action@main
         with:
           terraform-plan-file: tfplan.out
           terraform-dir: ${{ inputs.terraform-dir }}
@@ -358,7 +358,7 @@ jobs:
           aws-region: ${{ vars.AWS_REGION }}
 
       - name: Terraform Destroy
-        uses: subhamay-bhattacharyya-gha/tf-destroy-action@feature/GHA-0001-initial-release
+        uses: subhamay-bhattacharyya-gha/tf-destroy-action@main
         id: destroy
         with:
           terraform-dir: ${{ inputs.terraform-dir }}
