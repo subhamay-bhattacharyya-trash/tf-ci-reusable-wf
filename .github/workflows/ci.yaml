@@ -366,9 +366,9 @@ jobs:
           s3-region: ${{ vars.AWS_REGION }}
           dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
           ci-pipeline: ${{ inputs.ci-pipeline }}
-          
+
   create-pull-request:
-    name: 🚀 ⛔ Create Pull Request
+    name: 🚀 Create Pull Request
     runs-on: ubuntu-latest
     if: always()
     needs: 
