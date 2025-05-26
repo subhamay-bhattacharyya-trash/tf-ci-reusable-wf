@@ -333,25 +333,40 @@ jobs:
           aws-region: ${{ vars.AWS_REGION }}
 
       - name: Terraform Apply
-        uses: subhamay-bhattacharyya-gha/tf-apply-action@feature/GHA-0001-initial-release
+        uses: subhamay-bhattacharyya-gha/tf-apply-action@main
+        id: apply
         with:
           terraform-plan-file: tfplan.out
           terraform-dir: ${{ inputs.terraform-dir }}
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
           s3-region: ${{ vars.AWS_REGION }}
           dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
+          ci-pipeline: ${{ inputs.ci-pipeline }}
 
   terraform-destroy:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
-    name: ⛔ ✂️ Terraform Destroy
+    name: ✂️ Terraform Destroy
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
     needs: [terraform-apply]
     steps:
-      - name: Terraform Apply
-        id: apply
-        run: echo "Run Terraform apply."
 
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          role-to-assume: ${{ secrets.aws-role-arn }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Terraform Destroy
+        uses: subhamay-bhattacharyya-gha/tf-destroy-action@feature/GHA-0001-initial-release
+        id: destroy
+        with:
+          terraform-dir: ${{ inputs.terraform-dir }}
+          s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
+          s3-region: ${{ vars.AWS_REGION }}
+          dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
+          ci-pipeline: ${{ inputs.ci-pipeline }}
+          
   create-pull-request:
     name: 🚀 ⛔ Create Pull Request
     runs-on: ubuntu-latest
