@@ -186,7 +186,6 @@ jobs:
           terraform-dir: ${{ inputs.terraform-dir }}          # Optional, default is '.'
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
           s3-region: ${{ vars.AWS_REGION }}
-          dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
           soft-fail: "true"                                   # Optional, default is 'false'
 
   terraform-lint:
@@ -289,13 +288,12 @@ jobs:
 
       - name: Terraform Plan
         id: plan
-        uses: subhamay-bhattacharyya-gha/tf-plan-action@main
+        uses: subhamay-bhattacharyya-gha/tf-plan-action@feature/GHA-0005-terraform-state-managemen
         with:
           terraform-dir: ${{ inputs.terraform-dir }} 
           tf-vars-file: ${{ inputs.tf-vars-file }}
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
           s3-region: ${{ vars.AWS_REGION }}
-          dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
           ci-pipeline: ${{ inputs.ci-pipeline }}
 
   infra-cost:
@@ -319,7 +317,6 @@ jobs:
           terraform-dir: ${{ inputs.terraform-dir }}
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
           s3-region: ${{ vars.AWS_REGION }}
-          dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
           infracost-api-key: ${{ secrets.infracost-api-key }}
 
   terraform-apply:
@@ -336,14 +333,13 @@ jobs:
           aws-region: ${{ vars.AWS_REGION }}
 
       - name: Terraform Apply
-        uses: subhamay-bhattacharyya-gha/tf-apply-action@main
+        uses: subhamay-bhattacharyya-gha/tf-apply-action@feature/GHA-0005-terraform-state-managemen
         id: apply
         with:
           terraform-plan-file: tfplan.out
           terraform-dir: ${{ inputs.terraform-dir }}
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
           s3-region: ${{ vars.AWS_REGION }}
-          dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
           ci-pipeline: ${{ inputs.ci-pipeline }}
 
   terraform-destroy:
@@ -361,13 +357,12 @@ jobs:
           aws-region: ${{ vars.AWS_REGION }}
 
       - name: Terraform Destroy
-        uses: subhamay-bhattacharyya-gha/tf-destroy-action@main
+        uses: subhamay-bhattacharyya-gha/tf-destroy-action@feature/GHA-0005-terraform-state-managemen
         id: destroy
         with:
           terraform-dir: ${{ inputs.terraform-dir }}
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
           s3-region: ${{ vars.AWS_REGION }}
-          dynamodb-table: ${{ vars.DYNAMODB_LOCK_TABLE }}
           ci-pipeline: ${{ inputs.ci-pipeline }}
 
   create-pull-request:
