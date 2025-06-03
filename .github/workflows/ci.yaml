@@ -181,7 +181,7 @@ jobs:
 
       - name: Run Terraform Validate
         id: validate
-        uses: subhamay-bhattacharyya-gha/tf-validate-action@bug/GHA-0009-fix-working-dir
+        uses: subhamay-bhattacharyya-gha/tf-validate-action@main
         with:
           terraform-dir: ${{ inputs.terraform-dir }}          # Optional, default is '.'
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
