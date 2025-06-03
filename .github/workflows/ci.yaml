@@ -183,10 +183,10 @@ jobs:
         id: validate
         uses: subhamay-bhattacharyya-gha/tf-validate-action@main
         with:
-          terraform-dir: ${{ inputs.terraform-dir }}          # Optional, default is '.'
+          terraform-dir: ${{ inputs.terraform-dir }}              # Optional, default is 'tf'
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
           s3-region: ${{ vars.AWS_REGION }}
-          soft-fail: "false"                                   # Optional, default is 'false'
+          soft-fail: "false"                                     # Optional, default is 'true'
 
   terraform-lint:
     name: 📋 Terraform Lint
@@ -288,7 +288,7 @@ jobs:
 
       - name: Terraform Plan
         id: plan
-        uses: subhamay-bhattacharyya-gha/tf-plan-action@feature/GHA-0005-terraform-state-managemen
+        uses: subhamay-bhattacharyya-gha/tf-plan-action@main
         with:
           terraform-dir: ${{ inputs.terraform-dir }} 
           tf-vars-file: ${{ inputs.tf-vars-file }}
