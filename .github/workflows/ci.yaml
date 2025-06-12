@@ -313,10 +313,11 @@ jobs:
         id: infra-cost
         uses: subhamay-bhattacharyya-gha/infracost-action@main
         with:
-          terraform-plan-file: tfplan.out
-          terraform-dir: ${{ inputs.terraform-dir }}
+          terraform-dir: ${{ inputs.terraform-dir }} 
+          tf-vars-file: ${{ inputs.tf-vars-file }}
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
           s3-region: ${{ vars.AWS_REGION }}
+          ci-pipeline: ${{ inputs.ci-pipeline }}
           infracost-api-key: ${{ secrets.infracost-api-key }}
 
   terraform-apply:
@@ -336,7 +337,6 @@ jobs:
         uses: subhamay-bhattacharyya-gha/tf-apply-action@feature/GHA-0005-terraform-state-managemen
         id: apply
         with:
-          terraform-plan-file: tfplan.out
           terraform-dir: ${{ inputs.terraform-dir }}
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
           s3-region: ${{ vars.AWS_REGION }}
