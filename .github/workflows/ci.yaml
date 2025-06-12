@@ -311,7 +311,7 @@ jobs:
 
       - name: Infra Cost
         id: infra-cost
-        uses: subhamay-bhattacharyya-gha/infracost-action@main
+        uses: subhamay-bhattacharyya-gha/infracost-action@feature/GHA-0006-terraform-state-managemen
         with:
           terraform-dir: ${{ inputs.terraform-dir }} 
           tf-vars-file: ${{ inputs.tf-vars-file }}
