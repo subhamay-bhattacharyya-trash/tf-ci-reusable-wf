@@ -176,7 +176,7 @@ jobs:
           role-to-assume: ${{ secrets.aws-role-arn }}
           aws-region: ${{ vars.AWS_REGION }}
 
-      - name: Run Terraform Validate
+      - name: Terraform Validation and Formatting Checks
         id: validate
         uses: subhamay-bhattacharyya-gha/tf-validate-action@feature/GHA-0011-terraform-state-managemen
         with:
