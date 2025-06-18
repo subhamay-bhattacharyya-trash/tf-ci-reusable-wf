@@ -111,11 +111,8 @@ jobs:
           node -e "
             try {
               const raw = process.env.SERVICES_USED;
-              console.log('Parsing SERVICES_USED:', raw);
-
               const result = JSON.parse(raw);
               const emoji = (val) => val ? '✅' : '❌';
-
               const rows = Object.entries(result)
                 .map(([key, val]) => \`| \${key.padEnd(22)} | \${emoji(val)} |\`)
                 .join('\n');
@@ -127,6 +124,7 @@ jobs:
               process.exit(1);
             }
           "
+
 
 
   execution-path:
