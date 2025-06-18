@@ -169,7 +169,7 @@ jobs:
 
   terraform-validate:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
-    name: ✔️ Terraform Validate and Format 
+    name: ✔️ Terraform Validate
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
     needs: [execution-path, detect-services, detect-changes]
@@ -198,7 +198,7 @@ jobs:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
     steps:
       - name: Run TFLint
-        uses: subhamay-bhattacharyya-gha/tf-lint-action@feature/GHA-0006-standardize-action
+        uses: subhamay-bhattacharyya-gha/tf-lint-action@main
         with:
           tflint-ver: "v0.52.0"
           use-cache: "true"
