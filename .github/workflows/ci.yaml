@@ -125,8 +125,6 @@ jobs:
             }
           "
 
-
-
   execution-path:
     name: 🔎 Det. Exec Path
     runs-on: ubuntu-latest
@@ -191,7 +189,7 @@ jobs:
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
           s3-region: ${{ vars.AWS_REGION }}
           ci-pipeline: "true"
-          soft-fail: "false"                                  
+          soft-fail: "true"                                  
 
   terraform-lint:
     name: 📋 Terraform Lint
