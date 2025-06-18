@@ -159,7 +159,7 @@ jobs:
           echo "EXECUTION_PATH={}" >> $GITHUB_ENV
 
       - name: Set Fallback Output if Needed
-        if: steps.set-path.outputs.execution-path == ""
+        if: steps.set-path.outputs.execution-path == ''
         run: echo "execution-path={}" >> $GITHUB_OUTPUT
 
   terraform-validate:
