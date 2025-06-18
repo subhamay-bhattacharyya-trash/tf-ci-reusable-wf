@@ -170,9 +170,6 @@ jobs:
     needs: [execution-path, detect-services, detect-changes]
     steps:
 
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v3
         with:
@@ -181,12 +178,13 @@ jobs:
 
       - name: Run Terraform Validate
         id: validate
-        uses: subhamay-bhattacharyya-gha/tf-validate-action@main
+        uses: subhamay-bhattacharyya-gha/feature/GHA-0011-terraform-state-managemen
         with:
-          terraform-dir: ${{ inputs.terraform-dir }}              # Optional, default is 'tf'
+          terraform-dir: ${{ inputs.terraform-dir }}              
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
           s3-region: ${{ vars.AWS_REGION }}
-          soft-fail: "false"                                     # Optional, default is 'true'
+          ci-pipeline: "true"
+          soft-fail: "false"                                  
 
   terraform-lint:
     name: 📋 Terraform Lint
