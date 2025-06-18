@@ -257,7 +257,7 @@ jobs:
 
   build-state-machine:
     name: 🛠️ ⛔ State Machine
-    if: ${{ fromJSON(needs.execution-path.outputs.execution-path)["state-machine"] == true }}
+    if: ${{ fromJSON(needs.execution-path.outputs.execution-path)['state-machine'] == true }}
     runs-on: ubuntu-latest
     needs: [execution-path, detect-services, detect-changes]
     steps:
