@@ -231,7 +231,7 @@ jobs:
 
   build-lambda-layer:
     name: 🛠️ ⛔ Lambda Layer
-    if: ${{ toJSON(needs.execution-path.outputs.execution-path)["lambda-layer"] == true }}
+    if: ${{ toJSON(needs.execution-path.outputs.execution-path)['lambda-layer'] == true }}
     runs-on: ubuntu-latest
     needs: [execution-path, detect-services, detect-changes]
     steps:
