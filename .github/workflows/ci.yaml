@@ -106,19 +106,28 @@ jobs:
           echo "| Service               | Used |" >> $GITHUB_STEP_SUMMARY
           echo "|------------------------|------|" >> $GITHUB_STEP_SUMMARY
 
+          echo "🔍 Raw SERVICES_USED: $SERVICES_USED"
+
           node -e "
             try {
-              const result = JSON.parse(process.env.SERVICES_USED);
+              const raw = process.env.SERVICES_USED;
+              console.log('Parsing SERVICES_USED:', raw);
+
+              const result = JSON.parse(raw);
               const emoji = (val) => val ? '✅' : '❌';
+
               const rows = Object.entries(result)
                 .map(([key, val]) => \`| \${key.padEnd(22)} | \${emoji(val)} |\`)
                 .join('\n');
-              console.log(rows);
+
+              require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, rows + '\n');
             } catch (e) {
               console.error('❌ Failed to parse SERVICES_USED:', e.message);
+              console.error('💥 Value received:', process.env.SERVICES_USED);
               process.exit(1);
             }
-          " >> $GITHUB_STEP_SUMMARY
+          "
+
 
   execution-path:
     name: 🔎 Det. Exec Path
