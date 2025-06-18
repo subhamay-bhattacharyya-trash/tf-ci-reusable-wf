@@ -164,7 +164,7 @@ jobs:
 
   terraform-validate:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
-    name: ✔️ Terraform Validate
+    name: ✔️ Terraform Validate and Format 
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
     needs: [execution-path, detect-services, detect-changes]
@@ -178,7 +178,7 @@ jobs:
 
       - name: Terraform Validation and Formatting Checks
         id: validate
-        uses: subhamay-bhattacharyya-gha/tf-validate-action@feature/GHA-0011-terraform-state-managemen
+        uses: subhamay-bhattacharyya-gha/tf-validate-action@main
         with:
           terraform-dir: ${{ inputs.terraform-dir }}              
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
