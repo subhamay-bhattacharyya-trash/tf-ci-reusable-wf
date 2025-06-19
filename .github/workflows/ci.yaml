@@ -211,6 +211,13 @@ jobs:
     environment: ${{ inputs.environment }}
     needs: [execution-path, detect-services, detect-changes]
     steps:
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          role-to-assume: ${{ secrets.aws-role-arn }}
+          aws-region: ${{ vars.AWS_REGION }}`
+
       - name: Checkov Scan
         uses: subhamay-bhattacharyya-gha/checkov-scan-action@main
         id: checkov-scan
@@ -221,9 +228,6 @@ jobs:
           iac-framework: terraform
           soft-fail: true
           github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: 📋 Summarize and Print Checkov Scan Report with Snippets
-        uses: subhamay-bhattacharyya-gha/checkov-report-action@main
 
   build-lambda:
     name: 🛠️ ⛔ Lambda Package
