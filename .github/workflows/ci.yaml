@@ -229,6 +229,11 @@ jobs:
           soft-fail: true
           # github-token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Confirm SARIF file type
+        run: |
+          ls -la "${{ github.workspace }}"
+          file "${{ github.workspace }}/results.sarif"
+
       - name: "📋 Summarize and Print Checkov Scan Report with Snippets"
         id: summarize-report
         uses: subhamay-bhattacharyya-gha/checkov-report-action@main
