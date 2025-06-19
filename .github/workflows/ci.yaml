@@ -329,6 +329,7 @@ jobs:
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
           s3-region: ${{ vars.AWS_REGION }}
           infracost-api-key: ${{ secrets.infracost-api-key }}
+          gist-id: ${{ secrets.infracost-gist-id }}
 
   terraform-apply:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
