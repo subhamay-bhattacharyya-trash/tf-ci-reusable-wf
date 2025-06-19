@@ -296,7 +296,7 @@ jobs:
 
       - name: Terraform Plan
         id: plan
-        uses: subhamay-bhattacharyya-gha/tf-plan-action@feature/GHA-0007-standardize-action-code
+        uses: subhamay-bhattacharyya-gha/tf-plan-action@main
         with:
           terraform-dir: ${{ inputs.terraform-dir }} 
           tf-vars-file: ${{ inputs.tf-vars-file }}
