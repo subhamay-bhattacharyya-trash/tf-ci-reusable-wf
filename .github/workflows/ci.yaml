@@ -222,14 +222,13 @@ jobs:
         uses: subhamay-bhattacharyya-gha/checkov-scan-action@bug/GHA-0010-fix-unexpected-input-erro
         id: checkov-scan
         with:
-          # aws-role-arn: ${{ secrets.aws-role-arn }}
-          # aws-region: ${{ vars.AWS_REGION }}
           iac-dir: ${{ inputs.terraform-dir }}
           iac-framework: terraform
           soft-fail: true
-          # github-token: ${{ secrets.GITHUB_TOKEN }}
+          sarif-output: results.sarif
 
       - name: Confirm SARIF file type
+        shell: bash
         run: |
           ls -la "${{ github.workspace }}"
           file "${{ github.workspace }}/results.sarif"
