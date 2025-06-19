@@ -225,7 +225,6 @@ jobs:
           iac-dir: ${{ inputs.terraform-dir }}
           iac-framework: terraform
           soft-fail: true
-          sarif-output: results.sarif
 
       - name: Confirm SARIF file type
         shell: bash
