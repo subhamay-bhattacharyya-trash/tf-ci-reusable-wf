@@ -325,10 +325,9 @@ jobs:
         uses: subhamay-bhattacharyya-gha/infracost-action@feature/GHA-0006-terraform-state-managemen
         with:
           terraform-dir: ${{ inputs.terraform-dir }} 
-          tf-vars-file: ${{ inputs.tf-vars-file }}
+          ci-pipeline: ${{ inputs.ci-pipeline }}
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
           s3-region: ${{ vars.AWS_REGION }}
-          ci-pipeline: ${{ inputs.ci-pipeline }}
           infracost-api-key: ${{ secrets.infracost-api-key }}
 
   terraform-apply:
