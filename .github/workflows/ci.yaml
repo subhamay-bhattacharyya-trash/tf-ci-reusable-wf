@@ -229,6 +229,10 @@ jobs:
           soft-fail: true
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: "📋 Summarize and Print Checkov Scan Report with Snippets"
+        id: summarize-report
+        uses: subhamay-bhattacharyya-gha/checkov-report-action@main
+
   build-lambda:
     name: 🛠️ ⛔ Lambda Package
     if: ${{ toJSON(needs.execution-path.outputs.execution-path).lambda == true }}
