@@ -34,6 +34,9 @@ on:
       infracost-api-key:
         description: "API key for Infracost."
         required: true
+      infracost-gist-id:
+        description: "Gist ID for Infracost output."
+        required: true
 
 permissions:
   id-token: write
@@ -347,7 +350,7 @@ jobs:
           s3-bucket: ${{ vars.TERRAFORM_STATE_BUCKET }}
           s3-region: ${{ vars.AWS_REGION }}
           infracost-api-key: ${{ secrets.infracost-api-key }}
-          gist-id: "4c7d26b95c032d2a7b9f5444205de422" ###${{ secrets.infracost-gist-id }}
+          gist-id: ${{ secrets.infracost-gist-id }}
           environment: ${{ inputs.environment }}
 
   terraform-apply:
