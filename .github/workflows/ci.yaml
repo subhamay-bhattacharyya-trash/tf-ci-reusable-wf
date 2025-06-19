@@ -219,7 +219,7 @@ jobs:
           aws-region: ${{ vars.AWS_REGION }}
 
       - name: Checkov Scan
-        uses: subhamay-bhattacharyya-gha/checkov-scan-action@main
+        uses: subhamay-bhattacharyya-gha/checkov-scan-action@bug/GHA-0010-fix-unexpected-input-erro
         id: checkov-scan
         with:
           # aws-role-arn: ${{ secrets.aws-role-arn }}
