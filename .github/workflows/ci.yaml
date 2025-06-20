@@ -294,16 +294,10 @@ jobs:
     environment: ${{ inputs.environment }}
     needs: [ terraform-lint, terraform-validate, checkov-scan ]
     steps:
-      - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v3
+      - name: Call Yor Reusable Action
+        uses: subhamay-bhattacharyya-gha/tf-yor-action@feature/GHA-0003-initial-release
         with:
-          role-to-assume: ${{ secrets.aws-role-arn }}
-          aws-region: ${{ vars.AWS_REGION }}
-
-      - name: YOR Resource Tagging
-        id: yor
-        run: |
-          echo "Applying Git metadata tags to Terraform resources using YOR..."
+          working-directory: ${ inputs.terraform-dir }
          
   terraform-plan:
     if: ${{ fromJSON(needs.execution-path.outputs.execution-path).IaC == true }}
