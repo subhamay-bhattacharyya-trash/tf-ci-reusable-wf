@@ -361,7 +361,7 @@ jobs:
           aws-region: ${{ vars.AWS_REGION }}
 
       - name: Terraform Apply
-        uses: subhamay-bhattacharyya-gha/tf-apply-action@feature/GHA-0005-terraform-state-managemen
+        uses: subhamay-bhattacharyya-gha/tf-apply-action@main
         id: apply
         with:
           terraform-dir: ${{ inputs.terraform-dir }}
